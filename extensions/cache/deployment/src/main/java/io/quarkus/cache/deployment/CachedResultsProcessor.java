@@ -6,8 +6,8 @@ import static org.jboss.jandex.gizmo2.Jandex2Gizmo.methodDescOf;
 
 import java.lang.reflect.Modifier;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -141,7 +141,8 @@ public class CachedResultsProcessor {
                     fc.addAnnotation(Inject.class);
                 });
 
-                Map<MethodKey, MethodInfo> forwarded = new HashMap<>();
+                // the iteration order determines the order of the generated methods
+                Map<MethodKey, MethodInfo> forwarded = new LinkedHashMap<>();
                 addForwardedMethods(index.getComputingIndex(), config.injectedClazz(), forwarded);
 
                 for (MethodInfo method : forwarded.values()) {

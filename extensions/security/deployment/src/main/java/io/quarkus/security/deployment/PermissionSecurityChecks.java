@@ -275,12 +275,13 @@ interface PermissionSecurityChecks {
             return new PermissionSecurityChecks() {
                 @Override
                 public Map<MethodInfo, SecurityCheckSpec> getMethodSecurityChecks() {
-                    return Map.copyOf(methodToCheck);
+                    // not `Map.copyOf()`, its iteration order is different in each JVM and ends up in the recorded bytecode
+                    return Collections.unmodifiableMap(methodToCheck);
                 }
 
                 @Override
                 public Map<DotName, SecurityCheckSpec> getClassNameSecurityChecks() {
-                    return Map.copyOf(classNameToCheck);
+                    return Collections.unmodifiableMap(classNameToCheck);
                 }
 
                 @Override
